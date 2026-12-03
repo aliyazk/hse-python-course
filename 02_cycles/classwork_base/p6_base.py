@@ -307,6 +307,8 @@ def task_3_6():
 #     else:
 #         print("b <= a")
 
+#Вывод: b > a
+
 def task_4_1():
     # TODO: реализовать
     pass
@@ -319,11 +321,16 @@ def task_4_1():
 # age = 20
 # license = True
 # if age >= 18:
-#     ???
+#     if license:
+#          print("Допуск разрешен")
 
 def task_4_2():
     # TODO: реализовать
-    pass
+    age = 20
+    license = True
+    if age >= 18:
+        if license:
+            print("Допуск разрешен")
 
 
 # ------------------------------------------------------------
@@ -333,9 +340,14 @@ def task_4_2():
 #     if b > 0:
 #     print("both positive")
 
+# Ошибка: нужно добавить отступ, чтобы он был внутри if b > 0
+
 def task_4_3():
     # TODO: реализовать
-    pass
+    a, b = 3, 4
+    if a > 0:
+        if b > 0:
+            print("both positive")
 
 
 # ------------------------------------------------------------
@@ -350,6 +362,8 @@ def task_4_3():
 # else:
 #     print("non-positive")
 
+# Вывод: positive even
+
 def task_4_4():
     # TODO: реализовать
     pass
@@ -362,7 +376,13 @@ def task_4_4():
 
 def task_4_5():
     # TODO: реализовать
-    pass
+    x = 12
+    if x > 0 and x % 2 == 0:
+        print("positive even")
+    elif x > 0:
+        print("positive odd")
+    else:
+        print("non-positive")
 
 
 # ------------------------------------------------------------
@@ -373,7 +393,19 @@ def task_4_5():
 
 def task_4_6():
     # TODO: реализовать
-    pass
+    x = int(input("Введите число: "))
+    if x > 0:
+        if x % 2 == 0:
+            print("positive even")
+        else:
+            print("positive odd")
+    elif x < 0:
+        if x % 3 == 0:
+            print("negative, divisible by 3")
+        else:
+            print("negative, not divisible by 3")
+    else:
+        print("zero")
 
 
 # ============================================================
