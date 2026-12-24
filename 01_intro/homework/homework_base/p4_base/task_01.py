@@ -11,7 +11,10 @@
 
 def main():
     # TODO: реализовать
-    pass
+    a, b = 12, 5
+    s = a * b
+    p = 2 * (a + b)
+    print(f"s = {s}, p = {p}")
 
 
 if __name__ == "__main__":
