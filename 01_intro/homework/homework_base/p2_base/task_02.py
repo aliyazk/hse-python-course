@@ -12,7 +12,14 @@
 
 def main():
     # TODO: реализовать
-    pass
+    a, b = 7, 3
+    print(a + b)
+    print(a - b)
+    print(a * b)
+    print(a / b)
+    print(a // b)
+    print(a % b)
+    print(a ** b)
 
 
 if __name__ == "__main__":
