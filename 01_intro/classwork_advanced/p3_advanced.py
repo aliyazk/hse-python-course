@@ -25,12 +25,23 @@
 #   5) реализовать улучшенное решение;
 #   6) сравнить оба решения.
 
-def has_duplicates_slow(nums: list) -> bool:
+def has_duplicates_slow(nums: list) -> bool: # медленное решение корректно
     """Решение коллеги за O(n^2)."""
-    for i in range(len(nums)):
+    for i in range(len(nums)):               # узкое место = самая медленная часть программы; это вложенные циклы, потому что каждое число сопоставляется с каждым, сложность O(n^2)
         for j in range(i + 1, len(nums)):
             if nums[i] == nums[j]:
                 return True
+    return False
+
+# В лучшем случае дубликаты -- это первая пара чисел: nums[0] == nums[1]. Тогда сложность O(1)
+# В худшем случае дубликатов или нет вообще, или это последняя пара. Тогда идет перебор всех чисел. Тогда сложность O(n^2)
+
+# входные данные большого размера
+    nums = list(range(1000)) # проверим 1000 чисел
+    for i in range(len(nums)):
+            for j in range(i + 1, len(nums)):
+                if nums[i] == nums[j]:
+                    return True
     return False
 
 
@@ -41,7 +52,13 @@ def has_duplicates_fast(nums: list) -> bool:
     Ожидаемая сложность: O(n) по времени, O(n) по памяти.
     """
     # TODO: реализовать
-    raise NotImplementedError
+    seen = set() # быстрое решение
+    for i in nums:
+        if i in seen:
+            return True
+        seen.add(i)
+    return False
+
 
 
 # ============================================================
@@ -75,22 +92,22 @@ def has_duplicates_fast(nums: list) -> bool:
 
 def complexity_a() -> str:
     # TODO
-    raise NotImplementedError
+    return "O(n)"
 
 
 def complexity_b() -> str:
     # TODO
-    raise NotImplementedError
+    return "O(n^2)"
 
 
 def complexity_c() -> str:
     # TODO
-    raise NotImplementedError
+    return "O(log n)"
 
 
 def complexity_d() -> str:
     # TODO
-    raise NotImplementedError
+    return "O(n^2)"
 
 
 # ============================================================
