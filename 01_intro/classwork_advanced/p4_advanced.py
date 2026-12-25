@@ -32,7 +32,10 @@
 def safe_input(s: str) -> str:
     """Вернуть 'OK: <n>' или 'Not a number'."""
     # TODO: реализовать
-    raise NotImplementedError
+    if s.isdigit() or (s.startswith("-") and s[1:].isdigit()): # проверяет неотрицательные и отрицательные
+        n = int(s)
+        return f"OK: {n}"
+    return "Not a number"
 
 
 # ============================================================
@@ -52,7 +55,9 @@ def safe_input(s: str) -> str:
 def parse_name_age(s: str) -> str:
     """Вернуть приветствие с возрастом +1."""
     # TODO: реализовать
-    raise NotImplementedError
+    name, age_str = s.split(":")
+    age = int(age_str)
+    return f"Hello, {name}! Next year you are {age + 1}."
 
 
 # ============================================================
@@ -78,7 +83,14 @@ def parse_name_age(s: str) -> str:
 def format_receipt(product: str, cost: float, amount: int) -> str:
     """Вернуть строку чека."""
     # TODO: реализовать
-    raise NotImplementedError
+    overall = cost * amount
+    return(
+        f"Product: {product}\n"
+        f"Cost: {cost:>10.2f}\n"
+        f"Amount: {amount}"
+        f"{'- ' * 20}\n"
+        f"Overall: {overall:>10.2f}"
+    )
 
 
 # ============================================================
@@ -99,10 +111,16 @@ def format_receipt(product: str, cost: float, amount: int) -> str:
 #   Decimal('19.99') * 3 * (1 + Decimal('0.13'))
 #   .quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
 
+from decimal import Decimal, ROUND_HALF_UP
+
 def exact_total(price: str, quantity: int, tax_percent: str) -> str:
     """Вернуть итоговую стоимость строкой с 2 знаками."""
     # TODO: реализовать
-    raise NotImplementedError
+    total = (Decimal(price) * quantity * (1 + Decimal(tax_percent) / 100)
+             ).quantize(
+        Decimal('0.01'), rounding=ROUND_HALF_UP)
+    return f"{total}"
+                                                                            
 
 
 # ============================================================
@@ -119,7 +137,11 @@ def exact_total(price: str, quantity: int, tax_percent: str) -> str:
 def compare_float_decimal() -> tuple:
     """Вернуть (float_sum, float_eq, decimal_sum, decimal_eq)."""
     # TODO: реализовать
-    raise NotImplementedError
+    float_sum = 0.1 + 0.2
+    float_eq = (float_sum == 0.3)
+    decimal_sum = Decimal("0.1") + Decimal("0.2")
+    decimal_eq = (decimal_sum == Decimal("0.3"))
+    return float_sum, float_eq, decimal_sum, decimal_eq
 
 
 # ============================================================
@@ -135,10 +157,12 @@ def compare_float_decimal() -> tuple:
 #   In: 1/6
 #   Out: 1/2
 
+from fractions import Fraction
+
 def sum_fractions(frac1: str, frac2: str) -> str:
     """Вернуть несократимую сумму дробей строкой."""
     # TODO: реализовать
-    raise NotImplementedError
+    return str(Fraction(frac1) + Fraction(frac2))
 
 
 # ============================================================
@@ -162,7 +186,11 @@ def sum_fractions(frac1: str, frac2: str) -> str:
 def split_bill(account: str, guests: int) -> dict:
     """Вернуть {'share': Decimal, 'total': Decimal, 'over': Decimal}."""
     # TODO: реализовать
-    raise NotImplementedError
+    share = (Decimal(account) / guests).quantize(
+        Decimal('0.01'), rounding=ROUND_HALF_UP)
+    total = share * guests
+    over = max(Decimal("0.00"), total - Decimal(account))
+    return {"share": share, "total": total, "over": over}
 
 
 # ============================================================
