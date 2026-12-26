@@ -15,7 +15,10 @@
 
 def seconds_to_hms(seconds: int) -> str:
     # TODO: реализовать
-    pass
+    h = seconds // 3660
+    m = seconds % 3600 // 60
+    s = seconds % 60
+    return f"{h:02d}:{m:02d}:{s:02d}"
 
 
 if __name__ == "__main__":
