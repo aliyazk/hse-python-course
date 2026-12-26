@@ -15,7 +15,13 @@
 
 def min_max(nums: list) -> tuple:
     # TODO: реализовать
-    pass
+    min_val = max_val = nums[0]
+    for x in nums:
+        if x < min_val:
+            min_val = x
+        elif x > max_val:
+            max_val = x
+    return min_val, max_val
 
 
 if __name__ == "__main__":
@@ -23,4 +29,3 @@ if __name__ == "__main__":
     assert min_max([7]) == (7, 7)
     assert min_max([-5, -1, -10]) == (-10, -1)
     print("task_02 (p3 advanced): тесты пройдены")
-```
