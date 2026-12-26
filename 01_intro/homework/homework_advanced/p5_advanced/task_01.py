@@ -16,7 +16,16 @@
 
 def fractional_knapsack(capacity: float, items: list) -> float:
     # TODO: реализовать
-    pass
+    items.sort(key=lambda x: x[1] / x[0], reverse=True)
+    total = 0.0
+    for weight, value in items:
+        if capacity >= weight:
+            total += value
+            capacity -= weight
+        else:
+            total += value * (capacity / weight)
+            break 
+    return total
 
 
 if __name__ == "__main__":
