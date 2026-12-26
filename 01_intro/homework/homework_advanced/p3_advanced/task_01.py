@@ -15,7 +15,12 @@
 
 def has_duplicates_fast(nums: list) -> bool:
     # TODO: реализовать
-    pass
+    seen = set()
+    for num in nums:
+        if num in seen:
+            return True
+        seen.add(num)
+    return False
 
 
 if __name__ == "__main__":
