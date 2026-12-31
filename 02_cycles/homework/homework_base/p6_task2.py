@@ -26,25 +26,37 @@
 def hw_2_1_grade(score: int) -> str:
     """Вернуть 'A', 'B', 'C' или 'F'."""
     # TODO: реализовать
-    pass
+    if 90 <= score <= 100:
+        return 'A'
+    if 75 <= score <= 89:
+            return 'B'
+    if 60 <= score <= 74:
+            return 'C'
+    return 'F'
 
 
 def hw_2_2_scholarship(score: int) -> bool:
     """Вернуть True, если оценка 'A'."""
     # TODO: реализовать
-    pass
+    return 90 <= score <= 100
 
 
 def hw_2_3_score_ok(score: int) -> bool:
     """Вернуть True, если 0 <= score <= 100."""
     # TODO: реализовать
-    pass
+    return 0 <= score <= 100
 
 
 def hw_2_4_grade_line(score: int) -> str:
     """Вернуть строку вида 'A:yes' или 'B:no'."""
     # TODO: реализовать
-    pass
+    if 90 <= score <= 100:
+        return "A:yes"
+    if 75 <= score <= 89:
+        return "B:no"
+    if 60 <= score <= 74:
+        return "C:no"
+    return "F:no"
 
 
 # ============================================================
